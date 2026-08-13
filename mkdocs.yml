@@ -1,7 +1,7 @@
 site_name: AIOps 文档中心
 site_description: AIOps 智能运维平台文档
 site_author: AIOps Team
-site_url: https://your-github-username.github.io/aiopsdoc/
+site_url: https://togds.github.io/
 
 use_directory_urls: false
 
@@ -72,8 +72,8 @@ markdown_extensions:
   - pymdownx.magiclink:
       normalize_issue_symbols: true
       repo_url_shorthand: true
-      user: your-github-username
-      repo: aiopsdoc
+      user: togds
+      repo: togds.github.io
   - pymdownx.mark
   - pymdownx.smartsymbols
   - pymdownx.superfences:
@@ -102,7 +102,7 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/your-github-username
+      link: https://github.com/togds
   version:
     provider: mike
 
