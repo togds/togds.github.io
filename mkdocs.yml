@@ -1,6 +1,6 @@
-site_name: AIOps 文档中心
-site_description: AIOps 智能运维平台文档
-site_author: AIOps Team
+site_name: 蒲发启的学习笔记
+site_description: 每日学习与工作笔记，按主题分类归档
+site_author: 蒲发启
 site_url: https://togds.github.io/
 
 use_directory_urls: false
@@ -8,8 +8,6 @@ use_directory_urls: false
 theme:
   name: material
   language: zh
-  logo: assets/logo.png
-  favicon: assets/favicon.png
   features:
     - navigation.tabs
     - navigation.tabs.sticky
@@ -90,14 +88,9 @@ markdown_extensions:
 
 nav:
   - 首页: index.md
-  - 快速开始:
-      - 快速开始: getting-started/index.md
-      - 安装部署: getting-started/installation.md
-  - 功能模块:
-      - 功能模块: modules/index.md
-  - API 文档:
-      - API 文档: api/index.md
-  - 常见问题: faq.md
+  - AIOPS:
+      - 目录: AIOPS/index.md
+      - 2026-08-13 任务1: AIOPS/2026-08-13-笔记1.md
 
 extra:
   social:
@@ -107,4 +100,4 @@ extra:
     provider: mike
 
 copyright: |
-  &copy; 2026 AIOps Team
+  &copy; 2026 蒲发启
