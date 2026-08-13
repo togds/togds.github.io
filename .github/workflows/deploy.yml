@@ -8,13 +8,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -28,21 +28,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Configure Git Credentials
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Cache dependencies
+      - name: Cache pip
         uses: actions/cache@v4
         with:
           key: mkdocs-material-${{ hashFiles('**/requirements.txt') }}
-          path: .cache
+          path: ~/.cache/pip
           restore-keys: |
             mkdocs-material-
 
@@ -52,7 +47,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Build documentation
-        run: mkdocs build
+        run: mkdocs build --strict
 
       - name: Add .nojekyll file
         run: touch site/.nojekyll
@@ -63,11 +58,8 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          name: mkdocs-site
           path: ./site
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: mkdocs-site
