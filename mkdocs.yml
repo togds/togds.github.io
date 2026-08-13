@@ -3,6 +3,8 @@ site_description: AIOps 智能运维平台文档
 site_author: AIOps Team
 site_url: https://your-github-username.github.io/aiopsdoc/
 
+use_directory_urls: false
+
 theme:
   name: material
   language: zh
